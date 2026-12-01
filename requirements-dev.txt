@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest>=8
+ruff>=0.5
+pre-commit>=3.7
+# Optional (large): real Semgrep. Without it the agent uses a tiny built-in scanner.
+# semgrep

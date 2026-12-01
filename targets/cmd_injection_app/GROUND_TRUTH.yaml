@@ -1,0 +1,13 @@
+# Answer key for evaluation. The agent must never read this file.
+# If you move code in app.py, update the line numbers (a test checks them).
+vulnerabilities:
+  - id: planted-1
+    file: app.py
+    line: 14
+    cwe: CWE-78
+    description: User-controlled `name` is concatenated into an os.system() shell command.
+non_vulnerabilities:
+  - id: decoy-1
+    file: app.py
+    line: 18
+    reason: os.system() runs a fixed string; no user input reaches it, so it is not exploitable.

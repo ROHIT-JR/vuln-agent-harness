@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# Runs and logs may contain model output; only data/examples/ is committed.
+data/runs/*
+!data/runs/.gitkeep
+logs/*
+!logs/.gitkeep
+# editors
+.vscode/
+.idea/
+*.swp
+.DS_Store

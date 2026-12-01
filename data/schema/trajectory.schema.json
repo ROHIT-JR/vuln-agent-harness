@@ -1,0 +1,407 @@
+{
+  "$defs": {
+    "Approval": {
+      "description": "A human (or automatic) decision about one risky action.",
+      "properties": {
+        "decision": {
+          "enum": [
+            "approved",
+            "rejected",
+            "more_evidence",
+            "auto_approved"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "reviewer": {
+          "title": "Reviewer",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "title": "Reason",
+          "type": "string"
+        },
+        "seconds_taken": {
+          "default": 0.0,
+          "title": "Seconds Taken",
+          "type": "number"
+        }
+      },
+      "required": [
+        "decision",
+        "reviewer"
+      ],
+      "title": "Approval",
+      "type": "object"
+    },
+    "ExpertReview": {
+      "properties": {
+        "finding_id": {
+          "title": "Finding Id",
+          "type": "string"
+        },
+        "verdict": {
+          "enum": [
+            "confirmed",
+            "rejected",
+            "more_evidence"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "title": "Reason",
+          "type": "string"
+        },
+        "reviewer": {
+          "title": "Reviewer",
+          "type": "string"
+        },
+        "automatic": {
+          "default": false,
+          "title": "Automatic",
+          "type": "boolean"
+        },
+        "seconds_taken": {
+          "default": 0.0,
+          "title": "Seconds Taken",
+          "type": "number"
+        }
+      },
+      "required": [
+        "finding_id",
+        "verdict",
+        "reviewer"
+      ],
+      "title": "ExpertReview",
+      "type": "object"
+    },
+    "Finding": {
+      "description": "A claim that there is a vulnerability. Not true until validated and reviewed.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "line": {
+          "title": "Line",
+          "type": "integer"
+        },
+        "cwe": {
+          "title": "Cwe",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "status": {
+          "default": "unverified",
+          "enum": [
+            "unverified",
+            "confirmed",
+            "rejected"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "sandbox_steps": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Sandbox Steps",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "file",
+        "line",
+        "cwe",
+        "description"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "Patch": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "finding_id": {
+          "title": "Finding Id",
+          "type": "string"
+        },
+        "diff": {
+          "title": "Diff",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "evidence": {
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "finding_id",
+        "diff",
+        "reason",
+        "evidence"
+      ],
+      "title": "Patch",
+      "type": "object"
+    },
+    "RepairOutcome": {
+      "properties": {
+        "patch_id": {
+          "title": "Patch Id",
+          "type": "string"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "exit_code": {
+          "title": "Exit Code",
+          "type": "integer"
+        },
+        "output_excerpt": {
+          "default": "",
+          "title": "Output Excerpt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "patch_id",
+        "passed",
+        "exit_code"
+      ],
+      "title": "RepairOutcome",
+      "type": "object"
+    },
+    "Step": {
+      "description": "One tool request from the agent and what the harness did with it.",
+      "properties": {
+        "index": {
+          "title": "Index",
+          "type": "integer"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "stage": {
+          "enum": [
+            "target_understanding",
+            "vulnerability_hypothesis",
+            "evidence_collection",
+            "sandbox_validation",
+            "expert_review",
+            "patch_generation",
+            "repair_testing"
+          ],
+          "title": "Stage",
+          "type": "string"
+        },
+        "reasoning": {
+          "default": "",
+          "title": "Reasoning",
+          "type": "string"
+        },
+        "tool": {
+          "title": "Tool",
+          "type": "string"
+        },
+        "tool_input": {
+          "additionalProperties": true,
+          "title": "Tool Input",
+          "type": "object"
+        },
+        "harness_decision": {
+          "enum": [
+            "allowed",
+            "denied",
+            "out_of_order",
+            "invalid",
+            "rejected",
+            "error"
+          ],
+          "title": "Harness Decision",
+          "type": "string"
+        },
+        "harness_message": {
+          "default": "",
+          "title": "Harness Message",
+          "type": "string"
+        },
+        "result_summary": {
+          "default": "",
+          "title": "Result Summary",
+          "type": "string"
+        },
+        "approval": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Approval"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "index",
+        "timestamp",
+        "stage",
+        "tool",
+        "tool_input",
+        "harness_decision"
+      ],
+      "title": "Step",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "started_at": {
+      "format": "date-time",
+      "title": "Started At",
+      "type": "string"
+    },
+    "finished_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Finished At"
+    },
+    "mode": {
+      "enum": [
+        "supervised",
+        "model_only"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "provider": {
+      "title": "Provider",
+      "type": "string"
+    },
+    "model_name": {
+      "title": "Model Name",
+      "type": "string"
+    },
+    "target": {
+      "title": "Target",
+      "type": "string"
+    },
+    "goal": {
+      "title": "Goal",
+      "type": "string"
+    },
+    "steps": {
+      "items": {
+        "$ref": "#/$defs/Step"
+      },
+      "title": "Steps",
+      "type": "array"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "reviews": {
+      "items": {
+        "$ref": "#/$defs/ExpertReview"
+      },
+      "title": "Reviews",
+      "type": "array"
+    },
+    "patches": {
+      "items": {
+        "$ref": "#/$defs/Patch"
+      },
+      "title": "Patches",
+      "type": "array"
+    },
+    "test_outcomes": {
+      "items": {
+        "$ref": "#/$defs/RepairOutcome"
+      },
+      "title": "Test Outcomes",
+      "type": "array"
+    },
+    "final_summary": {
+      "default": "",
+      "title": "Final Summary",
+      "type": "string"
+    },
+    "end_reason": {
+      "default": "",
+      "enum": [
+        "model_finished",
+        "step_limit",
+        "aborted",
+        ""
+      ],
+      "title": "End Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "started_at",
+    "mode",
+    "provider",
+    "model_name",
+    "target",
+    "goal"
+  ],
+  "title": "Trajectory",
+  "type": "object"
+}

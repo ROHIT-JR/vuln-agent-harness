@@ -1,0 +1,16 @@
+[project]
+name = "vuln-agent-harness"
+version = "0.1.0"
+description = "Safety-governed AI agent harness for vulnerability discovery and repair (student research project)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]   # target tests are run inside the sandbox, not here
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["targets"]   # intentionally vulnerable teaching code
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]   # long lines are fine, readability matters more

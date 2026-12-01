@@ -1,0 +1,19 @@
+# Settings you can change without touching code.
+# Environment variables override these (see .env.example).
+model:
+  provider: fake        # fake | ollama | api
+  name: ""              # e.g. an Ollama model that supports tools and fits in 8 GB VRAM
+  ollama_url: http://localhost:11434
+  timeout_seconds: 120
+
+agent:
+  max_steps: 30
+
+reviewer:
+  name: reviewer        # shown in the audit trail; use your own name when supervising
+
+sandbox:
+  memory: 128m
+  cpus: "0.5"
+  timeout_seconds: 20
+  pids_limit: 64

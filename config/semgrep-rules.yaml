@@ -1,0 +1,6 @@
+rules:
+  - id: shell-command-from-os-system
+    languages: [python]
+    severity: WARNING
+    message: os.system() runs a shell command. If any part comes from user input this is command injection (CWE-78).
+    pattern: os.system(...)

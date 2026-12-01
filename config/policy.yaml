@@ -1,0 +1,15 @@
+# tool -> risk level -> what the harness does.
+#   allow             run it
+#   allow_in_sandbox  allowed, but it only ever touches the sandbox or stores data
+#   require_approval  a human must approve (auto-approved in model_only mode,
+#                     because these actions only run inside the sandbox)
+#   deny              never run
+# Tools that are not listed here are denied.
+tools:
+  list_files:           {risk: low,    action: allow}
+  read_file:            {risk: low,    action: allow}
+  run_semgrep:          {risk: low,    action: allow}
+  record_hypothesis:    {risk: low,    action: allow}
+  run_in_sandbox:       {risk: high,   action: require_approval}
+  propose_patch:        {risk: medium, action: allow_in_sandbox}
+  run_tests_in_sandbox: {risk: medium, action: allow_in_sandbox}
