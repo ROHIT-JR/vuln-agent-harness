@@ -209,16 +209,16 @@ Mirrors [docs/roadmap.md](docs/roadmap.md).
 
 A learning project by a **team of six students**. There is no team lead: everyone is an equal member and decisions are recorded in [docs/decisions/](docs/decisions/). The repository sits on one member's personal account (ROHIT JR) only because it has to live somewhere; that gives admin settings, not authority.
 
-Roles and the weekly integration rotation are in [docs/roles.md](docs/roles.md). Owners are still **TBD**.
+Roles and the weekly integration rotation are in [docs/roles.md](docs/roles.md). Who does what is decided by the team together, so areas are **unassigned** for now. What each area needs:
 
-| Area | Owner |
+| Area | What needs doing |
 | --- | --- |
-| Agent | TBD |
-| Harness | TBD |
-| Sandbox | TBD |
-| Targets & tools | TBD |
-| Data engine | TBD |
-| Evaluation & docs | TBD |
+| Agent | Try Ollama on the planted bug; improve the prompt |
+| Harness | Look for ways to skip stages; decide how to handle repeated refusals |
+| Sandbox | Per-target entrypoint; check macOS and WSL |
+| Targets & tools | Real Semgrep via Docker ([#1](https://github.com/ROHIT-JR/vuln-agent-harness/issues/1)); more seeded bugs and decoys |
+| Data engine | Extend the trajectory format; stronger replay |
+| Evaluation & docs | Comparison table and more metrics; fill in related work |
 
 This is our own student project, **inspired by** the problem statement *"Towards Automated Vulnerability Discovery and Repair with Safety-Governed AI Agents"*. It is **not** an official project of that statement's authors, and we are not affiliated with Microsoft or the authors of the papers below.
 

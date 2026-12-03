@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Fill in team roles and CODEOWNERS (names, GitHub usernames, areas; update `docs/roles.md`, README, `.github/CODEOWNERS`)
+- [ ] Team decides who takes which area, then update `docs/roles.md`, README and `.github/CODEOWNERS` (areas and their tasks are listed in `docs/roles.md`)
 
 ## Phase 0: setup and learning
 - [ ] Everyone installs Python 3.11+, Git and Docker
