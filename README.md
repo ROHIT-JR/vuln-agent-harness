@@ -133,9 +133,9 @@ Optional: `pip install semgrep` to use the real Semgrep (large). Without it, a t
 
 ## Running with a real model
 
-Edit `config/settings.yaml` (or set `VULNAGENT_PROVIDER` in `.env`).
+Edit `config/settings.yaml` (or set `VULNAGENT_PROVIDER` in `.env`). To share a local model across the team with LM Studio, follow the [team setup guide](docs/setup-guide.md) (not yet tested with a real model).
 
-- **Ollama (local).** Install [Ollama](https://ollama.com), pull a model that **supports tool calling** and **fits in 8 GB VRAM** (we do not pick one for you; check the model's page), then set `provider: ollama` and `name: <that model>`. Only one of our laptops has a suitable GPU.
+- **Ollama (local).** Install [Ollama](https://ollama.com), pull a model that **supports tool calling** and **fits in 8 GB VRAM** (we do not pick one for you; check the model's page), then set `provider: ollama` and `name: <that model>`.
 - **Any OpenAI-compatible API.** Copy `.env.example` to `.env` and fill in `MODEL_API_BASE_URL`, `MODEL_API_KEY`, `MODEL_NAME`. Set `provider: api`.
 
 > 💸 **API calls cost money.** An agent loop makes many calls per run. Set a hard monthly spending limit at your provider *before* you paste a key, never commit `.env`, and try the `fake` and `ollama` providers first.
